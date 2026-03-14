@@ -1,0 +1,637 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>MultiVentas – Tienda Online</title>
+  <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;600;700&family=Lato:wght@300;400;700&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --yellow:   #f5c518;
+      --dark:     #2b2d33;
+      --light-bg: #f4f4f4;
+      --white:    #ffffff;
+      --text:     #333333;
+      --muted:    #777777;
+    }
+
+    body {
+      font-family: 'Lato', sans-serif;
+      color: var(--text);
+      background: var(--white);
+    }
+
+    /* ══ TOP BAR ══ */
+    .topbar {
+      background: var(--white);
+      padding: 12px 40px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid #e0e0e0;
+    }
+    .logo {
+      font-family: 'Oswald', sans-serif;
+      font-size: 28px;
+      font-weight: 700;
+      color: var(--dark);
+      text-decoration: none;
+      letter-spacing: 1px;
+    }
+    .logo span { background: var(--yellow); padding: 2px 7px; }
+
+    .search-bar {
+      display: flex;
+      border: 1px solid #ccc;
+      border-radius: 2px;
+      overflow: hidden;
+      width: 340px;
+    }
+    .search-bar input {
+      flex: 1;
+      padding: 9px 14px;
+      border: none;
+      outline: none;
+      font-size: 14px;
+      font-family: 'Lato', sans-serif;
+    }
+    .search-bar button {
+      background: var(--yellow);
+      border: none;
+      padding: 0 18px;
+      cursor: pointer;
+      font-size: 15px;
+      color: var(--dark);
+      transition: opacity .2s;
+    }
+    .search-bar button:hover { opacity: .8; }
+
+    .customer-service {
+      text-align: right;
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+    .customer-service strong {
+      display: block;
+      font-size: 16px;
+      color: var(--dark);
+      font-family: 'Oswald', sans-serif;
+    }
+
+    /* ══ NAV ══ */
+    nav {
+      background: var(--dark);
+      display: flex;
+      align-items: center;
+      padding: 0 40px;
+    }
+    .nav-categories {
+      background: var(--yellow);
+      color: var(--dark);
+      font-family: 'Oswald', sans-serif;
+      font-size: 14px;
+      font-weight: 600;
+      padding: 14px 20px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      text-transform: uppercase;
+      flex-shrink: 0;
+    }
+    .nav-links { display: flex; margin-left: 10px; }
+    .nav-links a {
+      color: var(--white);
+      text-decoration: none;
+      font-size: 14px;
+      padding: 14px 16px;
+      transition: color .2s;
+    }
+    .nav-links a:hover, .nav-links a.active { color: var(--yellow); }
+
+    .nav-icons { margin-left: auto; display: flex; gap: 22px; align-items: center; }
+    .nav-icons a {
+      color: #ccc;
+      font-size: 18px;
+      position: relative;
+      text-decoration: none;
+      transition: color .2s;
+    }
+    .nav-icons a:hover { color: var(--yellow); }
+    .badge {
+      background: var(--yellow);
+      color: var(--dark);
+      font-size: 10px;
+      font-weight: 700;
+      border-radius: 50%;
+      width: 17px; height: 17px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: absolute;
+      top: -7px; right: -9px;
+    }
+
+    /* ══ HERO LAYOUT ══ */
+    .hero {
+      display: grid;
+      grid-template-columns: 1fr 340px;
+      gap: 16px;
+      background: var(--light-bg);
+      padding: 20px 40px;
+    }
+
+    /* ══ BOOTSTRAP CAROUSEL OVERRIDES ══ */
+    #heroCarousel {
+      border-radius: 2px;
+      overflow: hidden;
+      height: 340px;
+    }
+    #heroCarousel .carousel-inner,
+    #heroCarousel .carousel-item {
+      height: 340px;
+    }
+    #heroCarousel .carousel-item {
+      background-size: cover;
+      background-position: center;
+    }
+    #heroCarousel .carousel-item::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to right, rgba(0,0,0,.65) 45%, rgba(0,0,0,.15));
+      z-index: 1;
+    }
+    #heroCarousel .carousel-caption {
+      position: absolute;
+      left: 40px;
+      right: auto;
+      bottom: auto;
+      top: 50%;
+      transform: translateY(-50%);
+      text-align: left;
+      max-width: 400px;
+      padding: 0;
+      z-index: 2;
+    }
+    #heroCarousel .carousel-caption h2 {
+      font-family: 'Oswald', sans-serif;
+      font-size: 50px;
+      font-weight: 700;
+      line-height: 1.05;
+      margin-bottom: 14px;
+      color: var(--white);
+    }
+    #heroCarousel .carousel-caption p {
+      font-size: 14px;
+      color: rgba(255,255,255,.85);
+      line-height: 1.65;
+      margin-bottom: 26px;
+    }
+    /* Custom indicators (small dashes) */
+    #heroCarousel .carousel-indicators {
+      justify-content: flex-start;
+      margin-left: 40px;
+      margin-bottom: 20px;
+      z-index: 3;
+    }
+    #heroCarousel .carousel-indicators [data-bs-target] {
+      width: 22px;
+      height: 4px;
+      border-radius: 2px;
+      background-color: rgba(255,255,255,.38);
+      border-top: none;
+      border-bottom: none;
+      opacity: 1;
+    }
+    #heroCarousel .carousel-indicators .active {
+      background-color: var(--white);
+    }
+    /* Hide default arrow controls */
+    #heroCarousel .carousel-control-prev,
+    #heroCarousel .carousel-control-next { display: none; }
+
+    /* Comprar button inside carousel */
+    .btn-hero-slide {
+      display: inline-block;
+      border: 2px solid var(--white);
+      color: var(--white);
+      padding: 10px 28px;
+      font-family: 'Oswald', sans-serif;
+      font-size: 14px;
+      letter-spacing: 1px;
+      text-decoration: none;
+      background: transparent;
+      transition: background .2s, color .2s;
+    }
+    .btn-hero-slide:hover { background: var(--white); color: var(--dark); }
+
+    /* ══ HERO SIDE CARDS ══ */
+    .hero-side { display: flex; flex-direction: column; gap: 16px; }
+    .hero-card {
+      position: relative;
+      background: center/cover no-repeat;
+      border-radius: 2px;
+      flex: 1;
+      min-height: 158px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      color: var(--white);
+      overflow: hidden;
+      text-align: center;
+      padding: 20px;
+    }
+    .hero-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: rgba(0,0,0,.42);
+    }
+    .hero-card > * { position: relative; z-index: 1; }
+    .hero-card .tag {
+      background: var(--yellow);
+      color: var(--dark);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 9px;
+      margin-bottom: 8px;
+      text-transform: uppercase;
+    }
+    .hero-card h3 {
+      font-family: 'Oswald', sans-serif;
+      font-size: 22px;
+      margin-bottom: 14px;
+    }
+    .btn-yellow {
+      display: inline-block;
+      background: var(--yellow);
+      color: var(--dark);
+      padding: 8px 24px;
+      font-family: 'Oswald', sans-serif;
+      font-size: 13px;
+      font-weight: 600;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      transition: opacity .2s;
+    }
+    .btn-yellow:hover { opacity: .85; }
+
+    /* ══ FEATURES ══ */
+    .features {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      background: var(--white);
+      padding: 28px 40px;
+      gap: 10px;
+    }
+    .feature {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 18px 20px;
+      border: 1px solid #e8e8e8;
+      border-radius: 2px;
+      transition: border-color .2s;
+    }
+    .feature:hover { border-color: var(--yellow); }
+    .feature i { font-size: 30px; color: var(--yellow); flex-shrink: 0; }
+    .feature span {
+      font-family: 'Oswald', sans-serif;
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--dark);
+      line-height: 1.3;
+    }
+
+    /* ══ SECTION TITLE ══ */
+    .section-title {
+      font-family: 'Oswald', sans-serif;
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--dark);
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      padding-bottom: 12px;
+      border-bottom: 2px dashed #ddd;
+      margin-bottom: 22px;
+    }
+
+    /* ══ CATEGORIES ══ */
+    .categories-section { padding: 28px 40px 32px; background: var(--white); }
+    .categories-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+    }
+    .cat-card {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 14px 16px;
+      border: 1px solid #e0e0e0;
+      border-radius: 2px;
+      cursor: pointer;
+      transition: border-color .2s, box-shadow .2s;
+      text-decoration: none;
+      color: inherit;
+    }
+    .cat-card:hover { border-color: var(--yellow); box-shadow: 0 3px 14px rgba(0,0,0,.08); }
+    .cat-card img { width: 58px; height: 58px; object-fit: cover; border-radius: 2px; flex-shrink: 0; }
+    .cat-info strong { display: block; font-family: 'Oswald', sans-serif; font-size: 15px; color: var(--dark); }
+    .cat-info span { font-size: 13px; color: var(--muted); }
+
+    /* ══ PRODUCTS ══ */
+    .products-section { padding: 14px 40px 48px; background: var(--light-bg); }
+    .products-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+    .product-card {
+      background: var(--white);
+      border-radius: 2px;
+      overflow: hidden;
+      transition: box-shadow .25s, transform .25s;
+      cursor: pointer;
+    }
+    .product-card:hover { box-shadow: 0 8px 28px rgba(0,0,0,.13); transform: translateY(-4px); }
+    .product-img { width: 100%; height: 200px; object-fit: contain; padding: 20px; background: #fafafa; display: block; }
+    .product-info { padding: 14px 16px 18px; }
+    .product-info h4 {
+      font-size: 14px; color: var(--dark); margin-bottom: 8px;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .product-info h4 a { color: #1a73e8; text-decoration: none; }
+    .product-info h4 a:hover { text-decoration: underline; }
+    .price-row { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
+    .price-now { font-family: 'Oswald', sans-serif; font-size: 18px; color: var(--dark); font-weight: 700; }
+    .price-old { font-size: 13px; color: var(--muted); text-decoration: line-through; }
+    .stars { color: var(--yellow); font-size: 13px; }
+    .stars span { color: var(--muted); font-size: 12px; margin-left: 4px; }
+
+    /* ══ FOOTER ══ */
+    footer { background: var(--dark); color: #bbb; padding: 52px 40px 30px; }
+    .footer-grid { display: grid; grid-template-columns: 1.2fr 1fr 1fr; gap: 40px; margin-bottom: 32px; }
+    .footer-col h4 {
+      font-family: 'Oswald', sans-serif; font-size: 13px; font-weight: 700;
+      color: var(--white); text-transform: uppercase; letter-spacing: 1.5px; margin-bottom: 18px;
+    }
+    .footer-col p { font-size: 13px; margin-bottom: 14px; line-height: 1.6; }
+    .footer-contact-item { display: flex; align-items: center; gap: 10px; font-size: 13px; margin-bottom: 10px; }
+    .footer-contact-item i { color: var(--yellow); width: 16px; flex-shrink: 0; }
+    .footer-menu { list-style: none; }
+    .footer-menu li { margin-bottom: 10px; }
+    .footer-menu a {
+      color: #bbb; text-decoration: none; font-size: 13px;
+      display: flex; align-items: center; gap: 8px; transition: color .2s;
+    }
+    .footer-menu a::before { content: '›'; color: var(--yellow); font-size: 18px; line-height: 1; }
+    .footer-menu a:hover { color: var(--yellow); }
+    .social-icons { display: flex; gap: 10px; margin-top: 10px; }
+    .social-icons a {
+      width: 36px; height: 36px;
+      background: var(--yellow); color: var(--dark);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 16px; border-radius: 4px; text-decoration: none; transition: opacity .2s;
+    }
+    .social-icons a:hover { opacity: .8; }
+    .footer-bottom { border-top: 1px solid #3e4047; padding-top: 22px; font-size: 12px; color: #666; }
+    .footer-bottom a { color: var(--yellow); text-decoration: none; }
+  </style>
+</head>
+<body>
+
+<!-- ══ TOP BAR ══ -->
+<header class="topbar">
+  <a class="logo" href="#"><span>MULTI</span>VENTAS</a>
+  <div class="search-bar">
+    <input type="text" placeholder="Search for products"/>
+    <button><i class="fas fa-search"></i></button>
+  </div>
+  <div class="customer-service">
+    Servicio al cliente
+    <strong>+52 9616112345</strong>
+  </div>
+</header>
+
+<!-- ══ NAV ══ -->
+<nav>
+  <div class="nav-categories">
+    <i class="fas fa-bars"></i> Categorías
+    <i class="fas fa-chevron-down" style="font-size:11px"></i>
+  </div>
+  <div class="nav-links">
+    <a href="#" class="active">Inicio</a>
+    <a href="#">Tienda</a>
+    <a href="#">Galería</a>
+    <a href="#">Nosotros</a>
+    <a href="#">Contacto</a>
+  </div>
+  <div class="nav-icons">
+    <a href="#"><i class="fas fa-heart"></i><span class="badge">0</span></a>
+    <a href="#"><i class="fas fa-shopping-cart"></i><span class="badge">0</span></a>
+  </div>
+</nav>
+
+<!-- ══ HERO ══ -->
+<section class="hero">
+
+  <!-- Bootstrap Carousel -->
+  <div id="heroCarousel" class="carousel slide" data-bs-ride="carousel" data-bs-interval="4000">
+
+    <div class="carousel-indicators">
+      <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="0" aria-label="Slide 1"></button>
+      <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="1" class="active" aria-current="true" aria-label="Slide 2"></button>
+      <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="2" aria-label="Slide 3"></button>
+    </div>
+
+    <div class="carousel-inner">
+
+      <div class="carousel-item"
+           style="background-image:url('img/carrusel-1.jpg')">
+        <div class="carousel-caption">
+          <h2>Moda Femenina</h2>
+          <p>Lorem rebum magna amet lorem magna erat diam stet. Sadips duo stet amet amet ndiam elitr ipsum diam</p>
+          <a href="#" class="btn-hero-slide">Comprar</a>
+        </div>
+      </div>
+
+      <div class="carousel-item active"
+           style="background-image:url('img/carrusel-2.jpg')">
+        <div class="carousel-caption">
+          <h2>Nueva Colección</h2>
+          <p>Descubre las últimas tendencias de la temporada con los mejores precios y calidad garantizada.</p>
+          <a href="#" class="btn-hero-slide">Ver más</a>
+        </div>
+      </div>
+
+      <div class="carousel-item"
+           style="background-image:url('img/carrusel-3.jpg')">
+        <div class="carousel-caption">
+          <h2>Grandes Ofertas</h2>
+          <p>Aprovecha los descuentos exclusivos en toda nuestra tienda. Solo por tiempo limitado.</p>
+          <a href="#" class="btn-hero-slide">Comprar ahora</a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+  <!-- /Carousel -->
+
+  <!-- Side Cards -->
+  <div class="hero-side">
+    <div class="hero-card" style="background-image:url('img/oferta-1.jpg')">
+      <span class="tag">AHORRA 20%</span>
+      <h3>Ofertas de temporada</h3>
+      <a href="#" class="btn-yellow">Comprar</a>
+    </div>
+    <div class="hero-card" style="background-image:url('img/oferta-2.jpg')">
+      <span class="tag">AHORRA 30%</span>
+      <h3>Ofertas especiales</h3>
+      <a href="#" class="btn-yellow">Comprar</a>
+    </div>
+  </div>
+
+</section>
+
+<!-- ══ FEATURES ══ -->
+<div class="features">
+  <div class="feature"><i class="fas fa-check-circle"></i><span>Mejora calidad</span></div>
+  <div class="feature"><i class="fas fa-truck"></i><span>Envío gratis</span></div>
+  <div class="feature"><i class="fas fa-exchange-alt"></i><span>Devolución de 30 días</span></div>
+  <div class="feature"><i class="fas fa-headset"></i><span>Soporte 24/7</span></div>
+</div>
+
+<!-- ══ CATEGORIES ══ -->
+<section class="categories-section">
+  <div class="section-title">Categorías</div>
+  <div class="categories-grid">
+    <a href="#" class="cat-card">
+      <img src="img/cat-1.jpg" alt="Ropa"/>
+      <div class="cat-info"><strong>Ropa</strong><span>100 Productos</span></div>
+    </a>
+    <a href="#" class="cat-card">
+      <img src="img/cat-2.jpg" alt="Electrónica"/>
+      <div class="cat-info"><strong>Electrónica</strong><span>100 Productos</span></div>
+    </a>
+    <a href="#" class="cat-card">
+      <img src="img/cat-3.jpg" alt="Calzado"/>
+      <div class="cat-info"><strong>Calzado</strong><span>100 Productos</span></div>
+    </a>
+    <a href="#" class="cat-card">
+      <img src="img/cat-4.jpg" alt="Belleza"/>
+      <div class="cat-info"><strong>Belleza</strong><span>100 Productos</span></div>
+    </a>
+  </div>
+</section>
+
+<!-- ══ PRODUCTS ══ -->
+<section class="products-section">
+  <div class="section-title">Productos Destacado</div>
+  <div class="products-grid">
+
+    <div class="product-card">
+      <img class="product-img" src="img/product-1.jpg" alt="Cámara Canon"/>
+      <div class="product-info">
+        <h4><a href="#">Camara fotografica Canon</a></h4>
+        <div class="price-row">
+          <span class="price-now">$12,500.00</span>
+          <span class="price-old">$15,000.00</span>
+        </div>
+        <div class="stars">
+          <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+          <i class="fas fa-star"></i><i class="fas fa-star"></i><span>(99)</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="product-card">
+      <img class="product-img" src="img/product-2.jpg" alt="Blusa azul"/>
+      <div class="product-info">
+        <h4><a href="#">Blusa azul</a></h4>
+        <div class="price-row">
+          <span class="price-now">$250.00</span>
+          <span class="price-old">$400.00</span>
+        </div>
+        <div class="stars">
+          <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+          <i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i><span>(99)</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="product-card">
+      <img class="product-img" src="img/product-3.jpg" alt="Lámpara de mesa"/>
+      <div class="product-info">
+        <h4><a href="#">Lampara de mesa</a></h4>
+        <div class="price-row">
+          <span class="price-now">$1,250.00</span>
+          <span class="price-old">$2,300.00</span>
+        </div>
+        <div class="stars">
+          <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+          <i class="fas fa-star"></i><i class="far fa-star"></i><span>(99)</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="product-card">
+      <img class="product-img" src="img/product-4.jpg" alt="Tenis Nike"/>
+      <div class="product-info">
+        <h4><a href="#">Tenis Nike</a></h4>
+        <div class="price-row">
+          <span class="price-now">$799.00</span>
+          <span class="price-old">$993.00</span>
+        </div>
+        <div class="stars">
+          <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+          <i class="fas fa-star-half-alt"></i><i class="far fa-star"></i><span>(99)</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ══ FOOTER ══ -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-col">
+      <h4>Contáctanos</h4>
+      <p>Ubica nuestra tienda física en</p>
+      <div class="footer-contact-item"><i class="fas fa-map-marker-alt"></i> Av. central No. 123</div>
+      <div class="footer-contact-item"><i class="fas fa-envelope"></i> info@tienda.com</div>
+      <div class="footer-contact-item"><i class="fas fa-phone"></i> +52 961 61 12345</div>
+    </div>
+    <div class="footer-col">
+      <h4>Menú</h4>
+      <ul class="footer-menu">
+        <li><a href="#">Home</a></li>
+        <li><a href="#">Tienda</a></li>
+        <li><a href="#">Galería</a></li>
+        <li><a href="#">Nosotros</a></li>
+        <li><a href="#">Contacto</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Nuestras Redes Sociales</h4>
+      <div class="social-icons">
+        <a href="#"><i class="fab fa-twitter"></i></a>
+        <a href="#"><i class="fab fa-facebook-f"></i></a>
+        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+        <a href="#"><i class="fab fa-instagram"></i></a>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    © <a href="#">Domain</a>. Todos los derechos reservados. Diseñado by
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
